@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+/* ========================================
+   🌱 GREEN LOGISTICS OPTIMIZER
+   Premium Dark + Eco-Green Design System
+   ======================================== */
+
+@theme {
+  --color-bg-primary: #06080d;
+  --color-bg-secondary: #0d1117;
+  --color-bg-card: rgba(13, 17, 23, 0.8);
+  --color-bg-glass: rgba(255, 255, 255, 0.04);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.08);
+
+  --color-green-primary: #00e676;
+  --color-green-secondary: #00c853;
+  --color-green-dark: #1b5e20;
+  --color-green-glow: rgba(0, 230, 118, 0.3);
+  --color-green-subtle: rgba(0, 230, 118, 0.08);
+
+  --color-teal: #00bfa5;
+  --color-blue-electric: #00b0ff;
+  --color-red-route: #ff5252;
+  --color-orange-warning: #ff9100;
+  --color-purple-accent: #7c4dff;
+
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-muted: #484f58;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(0, 230, 118, 0.3);
+
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Base Reset ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-green-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-green-secondary);
+}
+
+/* ---- Glassmorphism Cards ---- */
+.glass-card {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: var(--color-bg-glass-hover);
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--color-green-glow);
+}
+
+/* ---- Glow Effects ---- */
+.glow-green {
+  box-shadow: 0 0 20px var(--color-green-glow),
+              0 0 60px rgba(0, 230, 118, 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px var(--color-green-glow),
+               0 0 40px rgba(0, 230, 118, 0.15);
+}
+
+/* ---- Gradient Backgrounds ---- */
+.gradient-bg {
+  background: linear-gradient(135deg, #06080d 0%, #0d1117 40%, #0a1628 100%);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, var(--color-green-primary), var(--color-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-green-bg {
+  background: linear-gradient(135deg, var(--color-green-primary), var(--color-teal));
+}
+
+/* ---- Animated Grid Background ---- */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 230, 118, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 230, 118, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ---- Buttons ---- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-green-primary), var(--color-green-secondary));
+  color: #06080d;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--color-green-glow);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-green-primary);
+  font-weight: 600;
+  padding: 12px 32px;
+  border-radius: 12px;
+  border: 1px solid var(--color-green-primary);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: var(--color-green-subtle);
+  box-shadow: 0 0 20px var(--color-green-glow);
+}
+
+/* ---- Form Inputs ---- */
+.input-field {
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  font-family: var(--font-family-sans);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-green-primary);
+  box-shadow: 0 0 0 3px var(--color-green-glow);
+}
+
+.input-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ---- KPI Card ---- */
+.kpi-card {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 4px 24px var(--color-green-glow);
+}
+
+/* ---- Badge ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-green {
+  background: var(--color-green-subtle);
+  color: var(--color-green-primary);
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+
+.badge-red {
+  background: rgba(255, 82, 82, 0.1);
+  color: var(--color-red-route);
+  border: 1px solid rgba(255, 82, 82, 0.2);
+}
+
+/* ---- Pulse Animation ---- */
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-green-glow); }
+  50% { box-shadow: 0 0 0 12px rgba(0, 230, 118, 0); }
+}
+
+.pulse-green {
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(0,230,118,0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ---- Leaflet Map Overrides ---- */
+.leaflet-container {
+  background: var(--color-bg-primary) !important;
+  border-radius: 16px;
+}
+
+.leaflet-control-zoom a {
+  background: var(--color-bg-secondary) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--color-bg-secondary) !important;
+  color: var(--color-text-primary) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-bg-secondary) !important;
+}
+
+/* ---- Recharts Overrides ---- */
+.recharts-default-tooltip {
+  background: var(--color-bg-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+}
+
+/* ---- Section Layouts ---- */
+.section-padding {
+  padding: 80px 24px;
+}
+
+.container-max {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ---- Tab-like Selector ---- */
+.tab-selector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-bg-glass);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.tab-item {
+  padding: 8px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: all 0.3s ease;
+  border: none;
+  background: transparent;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, var(--color-green-primary), var(--color-green-secondary));
+  color: #06080d;
+  font-weight: 700;
+}
+
+/* ---- CSV data table ---- */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+}
+
+.data-table thead th {
+  background: var(--color-bg-glass);
+  color: var(--color-green-primary);
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table thead th:first-child { border-radius: 12px 0 0 0; }
+.data-table thead th:last-child { border-radius: 0 12px 0 0; }
+
+.data-table tbody td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.data-table tbody tr:hover td {
+  background: var(--color-green-subtle);
+  color: var(--color-text-primary);
+}
+
+.data-table tbody tr:last-child td:first-child { border-radius: 0 0 0 12px; }
+.data-table tbody tr:last-child td:last-child { border-radius: 0 0 12px 0; }
